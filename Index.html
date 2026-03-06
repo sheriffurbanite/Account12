@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviator VIP Signals Dashboard</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    background: radial-gradient(circle at top, #081322, #000);
+    color: #00ffc3;
+  }
+
+  /* Login Screen */
+  #loginScreen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .terminal {
+    font-size: 14px;
+    margin-bottom: 20px;
+    opacity: .8;
+  }
+
+  input {
+    padding: 12px;
+    margin: 8px;
+    width: 260px;
+    border: 1px solid #00ffc3;
+    background: black;
+    color: #00ffc3;
+    border-radius: 6px;
+  }
+
+  button {
+    padding: 12px 30px;
+    border: none;
+    background: #00ffc3;
+    color: black;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  /* Dashboard */
+  #dashboard {
+    display: none;
+    padding: 20px;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .vipCard {
+    background: linear-gradient(145deg, #021a2b, #000);
+    border: 1px solid #00ffc3;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0, 255, 195, .2);
+  }
+
+  .timer {
+    font-size: 22px;
+    color: #00ffc3;
+  }
+
+  /* Fake radar scanner */
+  .radar {
+    height: 200px;
+    border-radius: 10px;
+    background: radial-gradient(circle, #002a23, #000);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan {
+    width: 2px;
+    height: 200%;
+    background: #00ffc3;
+    position: absolute;
+    left: 50%;
+    animation: scan 3s linear infinite;
+  }
+
+  @keyframes scan {
+    from { transform: rotate(0deg) }
+    to   { transform: rotate(360deg) }
+  }
+
+  /* Comments - tighter spacing */
+  .comments {
+    margin-top: 20px;
+  }
+
+  .commentCard {
+    background: #020b14;
+    border: 1px solid #003f33;
+    padding: 10px;          /* reduced from 15px */
+    border-radius: 8px;
+    margin-bottom: 8px;     /* reduced from 12px */
+    font-size: 13px;        /* slightly smaller for density */
+  }
+
+  .commentName {
+    color: #00ffc3;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  .avatar {
+    width: 40px;            /* slightly smaller for tighter look */
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00ffc3;
+    box-shadow: 0 0 8px rgba(0, 255, 195, 0.3);
+  }
+
+  /* Popup */
+  #upgradeModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, .85);
+  }
+
+  .modalBox {
+    background: #020b14;
+    border: 1px solid #00ffc3;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="terminal" id="terminalText">
+    Initializing secure Aviator server...
+  </div>
+  <input id="phone" placeholder="Phone number">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">ACCESS DASHBOARD</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="header">
+    <h2>AVIATOR VIP SIGNALS</h2>
+    <div class="timer" id="timer"></div>
+  </div>
+
+  <div class="vipCard">
+    <h3>Live Aviator Radar Scanner</h3>
+    <div class="radar">
+      <div class="scan"></div>
+    </div>
+  </div>
+
+  <div class="vipCard">
+    <h3>M-Pesa Payment</h3>
+    <p>Number: <b>+254797124175</b></p>
+    <p>Name: <b>Erickson</b></p>
+  </div>
+
+  <!-- Kenyan Comments with Real People Avatars - 23 total, tighter spacing -->
+  <div class="comments">
+    <h3>What Kenyan Members Say</h3>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://thumbs.dreamstime.com/b/head-shoulders-portrait-young-african-american-man-71528512.jpg" alt="Brian" class="avatar">
+        <div>
+          <div class="commentName">Brian – Nairobi</div>
+          "First week kutumia signals nilipata 7k profit. Hii group iko legit sana."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://p1.piqsels.com/preview/906/215/811/african-kenyan-adult-man-outdoors-portrait.jpg" alt="Kevin" class="avatar">
+        <div>
+          <div class="commentName">Kevin – Nakuru</div>
+          "Nilijaribu groups mingi lakini hii ndio inanipa consistent multipliers."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://img.freepik.com/free-photo/portrait-black-young-man-wearing-african-traditional-red-colorful-clothes_627829-4909.jpg" alt="Mercy" class="avatar">
+        <div>
+          <div class="commentName">Mercy – Mombasa</div>
+          "Signals zao ziko accurate. Nilirecover pesa yangu in 2 days."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://thumbs.dreamstime.com/b/happy-young-black-man-avatar-happy-young-black-man-avatar-portrait-smiling-african-male-character-diverse-people-383277924.jpg" alt="Dennis" class="avatar">
+        <div>
+          <div class="commentName">Dennis – Eldoret</div>
+          "Radar scanner yao hunisaidia kuona timing vizuri. Respect admin."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://img.freepik.com/premium-photo/black-woman-selfie-beauty-with-makeup-smile-urban-wall-background-with-scarf-head-happy-african-woman-traditional-fashion-cosmetics-with-digital-picture-social-media-kenya_590464-115171.jpg" alt="Sarah" class="avatar">
+        <div>
+          <div class="commentName">Sarah – Kisumu</div>
+          "Nimepata 12k leo tu! Signals hazikosei kabisa."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://media.istockphoto.com/id/174803758/photo/masai-man.jpg" alt="James" class="avatar">
+        <div>
+          <div class="commentName">James – Kitale</div>
+          "Hii ni real deal, multiplier 20+ mara kadhaa wiki hii."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://c8.alamy.com/comp/2C8A7FG/portrait-of-an-african-woman-with-braids-and-a-blue-dress-makueni-county-kenya-east-africa-2C8A7FG.jpg" alt="Grace" class="avatar">
+        <div>
+          <div class="commentName">Grace – Nyeri</div>
+          "Admin ako sharp, signals zinakuja time poa sana."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://img.freepik.com/free-photo/headshot-attractive-young-female-model-with-afro-hairstyle-dark-skin-wears-red-blouse-sure-her-rightness-poses-against-white-concrete-background-people-ethnicity-beauty-concept_273609-3656.jpg" alt="Faith" class="avatar">
+        <div>
+          <div class="commentName">Faith – Thika</div>
+          "Started na 2k, sasa niko na 18k. Asante sana!"
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://thumbs.dreamstime.com/b/old-woman-smiling-wrinkles-woman-sister-mother-grandmother-big-grin-showing-teeth-gulu-uganda-110282141.jpg" alt="Esther" class="avatar">
+        <div>
+          <div class="commentName">Esther – Kakamega</div>
+          "Hata mimi mama wa watoto nimepata profit. Legit group!"
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://c8.alamy.com/comp/EJ5A7C/young-kenyan-woman-with-kenyan-colors-in-studio-setting-EJ5A7C.jpg" alt="Joyce" class="avatar">
+        <div>
+          <div class="commentName">Joyce – Kericho</div>
+          "Cashout ilifika bila drama. Signals zimeboresha maisha."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://img.freepik.com/premium-photo/black-woman-selfie-beauty-with-makeup-smile-urban-wall-background-with-scarf-head-happy-african-woman-traditional-fashion-cosmetics-with-digital-picture-social-media-kenya_590464-115171.jpg" alt="Linda" class="avatar">
+        <div>
+          <div class="commentName">Linda – Malindi</div>
+          "Best group ever! No cap, multipliers zinawork."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://media.istockphoto.com/id/640239488/photo/portrait-of-woman-from-hamer-tribe-ethiopia-africa.jpg" alt="Beatrice" class="avatar">
+        <div>
+          <div class="commentName">Beatrice – Bungoma</div>
+          "Nimejoin wiki moja tu, profit tayari 9k+."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://c8.alamy.com/comp/3BHT9EH/these-expressive-images-highlight-faces-identity-and-traditions-of-nigeran-african-communities-3BHT9EH.jpg" alt="Peter" class="avatar">
+        <div>
+          <div class="commentName">Peter – Embu</div>
+          "Radar inasaidia sana ku-time crash. Thx admin!"
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://thumbs.dreamstime.com/b/maasai-people-nilotic-ethnic-group-inhabiting-southern-kenya-northern-tanzania-77165110.jpg" alt="John" class="avatar">
+        <div>
+          <div class="commentName">John – Meru</div>
+          "Consistent wins kila siku. Hii si mchezo."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://c8.alamy.com/comp/2DCH44R/kenyan-woman-leaning-on-a-wooden-carved-pillar-lamu-county-lamu-kenya-2DCH44R.jpg" alt="Rose" class="avatar">
+        <div>
+          <div class="commentName">Rose – Lamu</div>
+          "Signals zimechangia school fees ya mtoto. Bless up!"
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://img.freepik.com/free-photo/portrait-black-young-man-wearing-african-traditional-red-colorful-clothes_627829-4909.jpg" alt="Michael" class="avatar">
+        <div>
+          <div class="commentName">Michael – Garissa</div>
+          "Nimepata back-to-back 15x multipliers. Fire!"
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://p1.piqsels.com/preview/906/215/811/african-kenyan-adult-man-outdoors-portrait.jpg" alt="Ann" class="avatar">
+        <div>
+          <div class="commentName">Ann – Busia</div>
+          "Group hii inawork vizuri sana. No regrets."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://thumbs.dreamstime.com/b/happy-young-black-man-avatar-happy-young-black-man-avatar-portrait-smiling-african-male-character-diverse-people-383277924.jpg" alt="David" class="avatar">
+        <div>
+          <div class="commentName">David – Machakos</div>
+          "From losses to profits. Signals zimebadilisha game."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://c8.alamy.com/comp/EJ5A7C/young-kenyan-woman-with-kenyan-colors-in-studio-setting-EJ5A7C.jpg" alt="Caroline" class="avatar">
+        <div>
+          <div class="commentName">Caroline – Kiambu</div>
+          "Accurate na fast. Cashout smooth kila time."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://img.freepik.com/free-photo/headshot-attractive-young-female-model-with-afro-hairstyle-dark-skin-wears-red-blouse-sure-her-rightness-poses-against-white-concrete-background-people-ethnicity-beauty-concept_273609-3656.jpg" alt="Patricia" class="avatar">
+        <div>
+          <div class="commentName">Patricia – Isiolo</div>
+          "Nimepata 25k this month. Join hapa tu!"
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://media.istockphoto.com/id/174803758/photo/masai-man.jpg" alt="Joseph" class="avatar">
+        <div>
+          <div class="commentName">Joseph – Narok</div>
+          "Radar + signals combo ni deadly. Wins guaranteed."
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://c8.alamy.com/comp/2C8A7FG/portrait-of-an-african-woman-with-braids-and-a-blue-dress-makueni-county-kenya-east-africa-2C8A7FG.jpg" alt="Violet" class="avatar">
+        <div>
+          <div class="commentName">Violet – Mandera</div>
+          "Hii group imenisaidia sana financially. Asante!"
+        </div>
+      </div>
+    </div>
+
+    <div class="commentCard">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="https://thumbs.dreamstime.com/b/old-woman-smiling-wrinkles-woman-sister-mother-grandmother-big-grin-showing-teeth-gulu-uganda-110282141.jpg" alt="Martha" class="avatar">
+        <div>
+          <div class="commentName">Martha – Vihiga</div>
+          "Even after losses, signals zinabackfire poa. Legit!"
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- UPGRADE POPUP -->
+<div id="upgradeModal">
+  <div class="modalBox">
+    <h3>Upgrade Required</h3>
+    <p>Your one week dashboard is full.</p>
+    <p>Upgrade to 3 weeks access.</p>
+    <p><b>Ksh 5000</b></p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  const users = [
+    {
+      phone: "+254740762412",
+      password: "63508690",
+      expires: Date.now() + 7 * 24 * 60 * 60 * 1000
+    }
+  ];
+
+  let currentUser = null;
+
+  function login() {
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+
+    let user = users.find(u => u.phone === phone && u.password === password);
+
+    if (!user) {
+      alert("Invalid login");
+      return;
+    }
+
+    currentUser = user;
+
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+
+    startTimer();
+
+    setTimeout(() => {
+      document.getElementById("upgradeModal").style.display = "flex";
+    }, 2000);
+  }
+
+  function startTimer() {
+    setInterval(() => {
+      let diff = currentUser.expires - Date.now();
+
+      if (diff <= 0) {
+        alert("Your plan expired");
+        location.reload();
+      }
+
+      let d = Math.floor(diff / 86400000);
+      let h = Math.floor((diff % 86400000) / 3600000);
+      let m = Math.floor((diff % 3600000) / 60000);
+      let s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("timer").innerText =
+        `${d}d ${h}h ${m}m ${s}s`;
+    }, 1000);
+  }
+
+  function closeModal() {
+    document.getElementById("upgradeModal").style.display = "none";
+  }
+</script>
+
+</body>
+  </html>
